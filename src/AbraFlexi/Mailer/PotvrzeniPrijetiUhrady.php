@@ -69,8 +69,8 @@ class PotvrzeniPrijetiUhrady extends \AbraFlexi\Mailer\HtmlMailer
 
         $this->addItem(new \Ease\Html\DivTag(sprintf(
             _('we confirm receipt of payment %s %s on %s '),
-            $invoice->getDataValue('sumCelkem'),
-            \AbraFlexi\Functions::uncode((string) $invoice->getDataValue('mena')),
+            PaymentReceipt::amount($invoice->getDataValue('sumCelkemMen'), $invoice->getDataValue('sumCelkem')),
+            \AbraFlexi\Functions::uncode((string) ($invoice->getDataValue('mena') ?: 'code:CZK')),
             $invoice->getDataValue('kod'),
         )));
         $this->addItem(new \Ease\Html\PTag(''));

@@ -37,7 +37,7 @@ class PotvrzeniPrijetiPlatby extends HtmlMailer
         $to = $adresar->getNotificationEmailAddress();
 
         $customerName = (string) ($payment->getDataValue('firma@showAs') ?: ($adresar->getDataValue('nazev') ?: $firma));
-        $amount = number_format((float) $payment->getDataValue('sumCelkem'), 2, ',', ' ');
+        $amount = PaymentReceipt::amount($payment->getDataValue('sumCelkemMen'), $payment->getDataValue('sumCelkem'));
         $currency = \AbraFlexi\Functions::uncode((string) ($payment->getDataValue('mena') ?: 'code:CZK'));
         $date = $this->formatDate($payment->getDataValue('datVyst'));
         $varSym = (string) $payment->getDataValue('varSym');

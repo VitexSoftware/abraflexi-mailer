@@ -83,6 +83,19 @@ class PaymentReceiptTest extends TestCase
         $this->assertSame('', PaymentReceipt::withoutLabel(null));
     }
 
+    public function testAmountIsShownInTheCurrencyOfTheDocument(): void
+    {
+        $this->assertSame('20 149,98', PaymentReceipt::amount('20149.98', '500000.00'));
+    }
+
+    public function testAmountFallsBackToTheDomesticCurrency(): void
+    {
+        $this->assertSame('1 234,50', PaymentReceipt::amount(null, '1234.5'));
+        $this->assertSame('1 234,50', PaymentReceipt::amount('', '1234.5'));
+        $this->assertSame('1 234,50', PaymentReceipt::amount('0', '1234.5'));
+        $this->assertSame('0,00', PaymentReceipt::amount(null, null));
+    }
+
     public function testOnlyEvidencesOfReceivedMoney(): void
     {
         $this->assertSame('banka', PaymentReceipt::evidence('banka'));

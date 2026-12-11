@@ -26,7 +26,7 @@ namespace AbraFlexi\Mailer;
  */
 class PaymentConfirmer
 {
-    public const COLUMNS = ['id', 'kod', 'typPohybuK', 'firma', 'storno', 'stitky', 'sumCelkem', 'mena', 'datVyst', 'varSym', 'popis'];
+    public const COLUMNS = ['id', 'kod', 'typPohybuK', 'firma', 'storno', 'stitky', 'sumCelkem', 'sumCelkemMen', 'mena', 'datVyst', 'varSym', 'popis'];
 
     /**
      * Confirm one payment if it is to be confirmed.

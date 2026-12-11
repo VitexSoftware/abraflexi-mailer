@@ -42,7 +42,7 @@ class PotvrzeniPrijetiBankovniPlatby extends \AbraFlexi\Mailer\HtmlMailer
             $customerName = $bankRecord->getDataValue('popis', '');
         }
 
-        $amount = $bankRecord->getDataValue('sumCastka', '');
+        $amount = PaymentReceipt::amount($bankRecord->getDataValue('sumCelkemMen'), $bankRecord->getDataValue('sumCelkem'));
         $currency = \AbraFlexi\Functions::uncode((string) $bankRecord->getDataValue('mena', 'CZK'));
         $date = $bankRecord->getDataValue('datVyst', '');
         $varSym = $bankRecord->getDataValue('varSym', '');

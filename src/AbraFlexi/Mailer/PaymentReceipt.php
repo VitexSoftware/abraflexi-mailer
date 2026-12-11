@@ -83,6 +83,23 @@ final class PaymentReceipt
     }
 
     /**
+     * Amount to show to the customer: in the currency of the document, in the domestic currency when unknown.
+     *
+     * sumCelkem is the total in the domestic currency (CZK), sumCelkemMen the total in the currency
+     * of the document; for a domestic document both are the same.
+     */
+    public static function amount(mixed $amountInCurrency, mixed $amountInCzk): string
+    {
+        $amount = (float) $amountInCurrency;
+
+        if ($amount === 0.0) {
+            $amount = (float) $amountInCzk;
+        }
+
+        return number_format($amount, 2, ',', ' ');
+    }
+
+    /**
      * Code of the company without "code:" (a relation of the AbraFlexi library or plain text), empty when unknown.
      */
     public static function company(mixed $firma): string
