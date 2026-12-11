@@ -20,3 +20,7 @@ echo __DIR__;
 if (file_exists(__DIR__.'/../.env')) {
     (new \Ease\Shared())->loadConfig(__DIR__.'/../.env', true);
 }
+
+// Without an initialized text domain PHP 8.6 refuses bind_textdomain_codeset()
+// with an empty domain name.
+\Ease\Locale::singleton('cs_CZ', __DIR__.'/../i18n', 'abraflexi-mailer');
