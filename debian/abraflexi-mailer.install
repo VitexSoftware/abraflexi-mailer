@@ -1,7 +1,6 @@
 debian/tmp/composer.json        usr/lib/abraflexi-mailer/
 debian/autoload.php		usr/lib/abraflexi-mailer/
 src/*                           usr/lib/abraflexi-mailer/
-src/AbraFlexi/Mailer/*          usr/lib/abraflexi-mailer/AbraFlexi/Mailer/
 bin/*                           usr/bin/
 example.env                     usr/share/doc/abraflexi-mailer
 i18n/cs_CZ/LC_MESSAGES/*.mo     usr/share/locale/cs_CZ/LC_MESSAGES/

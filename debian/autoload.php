@@ -34,8 +34,13 @@ require_once '/usr/share/php/Composer/InstalledVersions.php';
     foreach (\Composer\InstalledVersions::getAllRawData() as $d) {
         $versions = array_merge($versions, $d['versions'] ?? []);
     }
-    $name    = 'unknown';
-    $version = '0.0.0';
+    $meta    = [];
+    $metaFile = __DIR__ . '/composer.json';
+    if (is_file($metaFile)) {
+        $meta = json_decode((string) file_get_contents($metaFile), true) ?: [];
+    }
+    $name    = $meta['name'] ?? 'vitexsoftware/abraflexi-mailer';
+    $version = $meta['version'] ?? '0.0.0';
     $versions[$name] = ['pretty_version' => $version, 'version' => $version,
         'reference' => null, 'type' => 'library', 'install_path' => __DIR__,
         'aliases' => [], 'dev_requirement' => false];

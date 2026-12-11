@@ -24,3 +24,4 @@
 /.php-cs-fixer.cache
 /.build/
 debian/tmp/composer.json
+/*.deb
